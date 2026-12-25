@@ -7,7 +7,7 @@ RUN npm install --omit=dev && npm cache clean --force
 
 # ---- Production stage ----
 FROM node:20-alpine AS production
-RUN apk update && apk upgrade --no-cache && npm install -g npm@10&& npm install -g npm@10 rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
+RUN apk update && apk upgrade --no-cache && rm -rf /usr/local/lib/node_modules/npm /usr/local/bin/npm /usr/local/bin/npx
 
 # Security: run as non-root user
 RUN addgroup -S appgroup && adduser -S appuser -G appgroup
