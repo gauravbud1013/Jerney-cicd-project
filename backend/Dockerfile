@@ -1,13 +1,13 @@
 # ---- Build stage ----
 FROM node:20-alpine AS build
-RUN apk update && apk upgrade --no-cache && npm install -g npm@latest
+RUN apk update && apk upgrade --no-cache && npm install -g npm@10
 WORKDIR /app
 COPY package.json package-lock.json* ./
 RUN npm install --omit=dev && npm cache clean --force
 
 # ---- Production stage ----
 FROM node:20-alpine AS production
-RUN apk update && apk upgrade --no-cache && npm install -g npm@latest
+RUN apk update && apk upgrade --no-cache && npm install -g npm@10
 
 # Security: run as non-root user
 RUN addgroup -S appgroup && adduser -S appuser -G appgroup
